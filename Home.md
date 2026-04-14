@@ -1,83 +1,105 @@
-## この `frontend-playground` リポジトリで設定したことのメモ
+## 📝 このリポジトリで設定したことのメモ
 
 ### ブランチ
-- [ ] とりあえずブランチ戦略「[Gitflow ワークフロー](https://www.atlassian.com/ja/git/tutorials/comparing-workflows/gitflow-workflow)」に則り、以下2つのブランチを作成した
+- [ ] 以下2つのブランチを作成した
 
 1. `main` ブランチ（デフォルトの `master` ブランチを `main` ブランチに改名した）
-2. `develop` ブランチ（`main` ブランチから作成した）
+2. `production` ブランチ（`main` ブランチから作成した）
 
 ### Settings
 #### General
 - Default branch
-    - [ ] デフォルトブランチを `develop` に変更した
+    - [ ] デフォルトブランチを `main` に変更した
+- Releases
+    - [ ] `Enable release immutability` のチェックボックスにチェックを入れ、この機能を有効化した（公開済みのリリースを変更不可にし、そのリリースが改ざんされていないことを保証するための機能）
 - Pull Requests
-    - [ ] `Always suggest updating pull request branches` にチェックを入れた（PRのブランチの最新化を常に促す。`Update branch` ボタンを使えるようにする。）
-    - [ ] `Allow auto-merge` にチェックを入れた（Dependabotが自動生成した依存関係バージョンアップPRを、GitHub Actionsを介して自動マージするため）
-    - [ ] `Automatically delete head branches Loading` にチェックを入れた（PRがマージされたら、そのPRのヘッドブランチを自動的に削除する）
+    - [ ] `Allow squash merging` の `Default commit message` を `Pull request title` にした
+    - [ ] `Always suggest updating pull request branches` にチェックを入れた（PR のブランチの最新化を常に促す。`Update branch` ボタンを使えるようにする。）
+    - [ ] `Allow auto-merge` にチェックを入れた（Dependabot が自動生成した依存関係バージョンアップ PR を、 GitHub Actions を介して自動マージするため）
+    - [ ] `Automatically delete head branches Loading` にチェックを入れた（マージされた PR のブランチをリモート上で自動削除するため）
+
+#### Access
+##### Collaborators and teams
+###### Manage access
+
+以下の表のとおり、各チームにこのリポジトリへのアクセス権限を設定した。
+
+| Teams | Role |
+| :--- | :---: |
+| [admin-front](https://github.com/orgs/trustbank-inc/teams/admin-front) | admin |
+| [admin-server](https://github.com/orgs/trustbank-inc/teams/admin-server) | admin |
+| [admin-sre](https://github.com/orgs/trustbank-inc/teams/admin-sre) | admin |
+| [bot](https://github.com/orgs/trustbank-inc/teams/bot) | read |
+| [co-front](https://github.com/orgs/trustbank-inc/teams/co-front) | write |
+| [co-server](https://github.com/orgs/trustbank-inc/teams/co-server) | admin |
 
 #### Code and automation
 ##### Branches
-- [ ] 設定することなし！
-    - `Classic branch protections` は設定しない！
-    - `Rulesets` でブランチの保護ルール諸々を設定する！』
+- [ ] 設定した項目、なし
+    - `Classic branch protections` は設定しない
+    - `Rulesets` でブランチの保護ルール諸々を設定する
 
 ##### Tags
-- [ ] 設定することなし！
-    - ※本来、リリースされているアプリなどではここで Release タグの設定をしたりする！
+- [ ] 設定した項目、なし
 
 ##### Rules > Rulesets
-- [ ] 設定内容の詳細はこちら↓
-    - [GitHubのブランチのRulesetsについて - Google スプレッドシート](https://docs.google.com/spreadsheets/d/18kb63AZt6BSi_wg1Ag5luPvemvhILDEfYN2MhMn5ReY/edit?usp=sharing)
-    - 参考記事: [うん。これで事故るならしょうがない。GitHub ルールセットでGitの操作ミスと無縁になる - Zenn](https://zenn.dev/kuritify/articles/github-rulesets)
+- [ ] 4つの branch ルールセットを作成した（詳細は以下のスプシに記載）
+    - [GitHubのブランチのRulesetsについて｜ふるさとチョイス（寄付フォーム） - Google スプレッドシート](https://docs.google.com/spreadsheets/d/1kdIaGNLOtQR3j8IV4zR3Zy-l8gYLiEgR-RttjF1U9dQ/edit?usp=sharing)
 
 ##### Rules > Insights
-- [ ] 設定することなし！
+- [ ] 設定した項目、なし
 
 ##### Rules > Bypass Requests
-- [ ] 設定することなし！
+- [ ] 設定した項目、なし
 
 ##### Actions > General
 - [ ] Actions permissions
-    - [ ] `Workflow permissions`
-        - [ ] `Read repository contents and packages permissions` を選択した（`GITHUB_TOKEN` に付与されるデフォルト権限の設定。デフォルトでは `Read` 権限のみとする。`Write` 権限は付与しない）
-        - [ ] `Allow GitHub Actions to create and approve pull requests` にチェックを入れた（`GITHUB_TOKEN` に付与されるデフォルト権限の設定。GitHub Actions による PR の作成を許可するかどうか。Dependabotが自動生成した依存関係バージョンアップPRを、GitHub Actionsを介して自動マージするため、チェックを入れて許可する）
+    - [ ] ラジオボタン `Allow enterprise, and select non-enterprise, actions and reusable workflows` を選択した（使用を許可するアクションを制限する設定）
+    - [ ] テキストエリア `Allow or block specified actions and reusable workflows` に使用を許可するアクションのリストを設定した
+    - [ ] `Require actions to be pinned to a full-length commit SHA` にチェックを入れた（サプライチェーン攻撃への対策。サードパーティアクションのバージョン指定は「コミットハッシュ」で書くことを必須とする。これにより依存しているサードパーティアクション側に悪意のあるコード変更が加わったとしても、そのサードパーティアクションの利用側は影響や被害を受けないようになる）
+- [ ] `Workflow permissions`
+    - [ ] `Read repository contents and packages permissions` を選択した（`GITHUB_TOKEN` に付与されるデフォルト権限の設定。セキュリティ面を考慮し、デフォルトでは最小権限の `Read` 権限のみとする。 `Write` 権限をデフォルトにしない。 `Read` より上の権限が必要な場合は、その GitHub Actions ワークフローの `yml` ファイルに直接定義する）
+    - [ ] `Allow GitHub Actions to create and approve pull requests` にチェックを入れた（ `GITHUB_TOKEN` に付与されるデフォルト権限の設定。GitHub Actions による PR の作成を許可するかどうか。Dependabot が自動生成した依存関係バージョンアップPRを、 GitHub Actions を介して自動マージするため、チェックを入れて許可する）
 
 ##### Actions > Runners
-- [ ] 設定することなし！
+- [ ] 設定した項目、なし
 
 ##### Webhooks
-- [ ] 設定することなし！
+- [ ] 設定した項目、なし
 
 ##### Copilot (Content exclusion)
 - [ ] ※ GitHub Copilot にアクセスさせないパスやファイルを指定することができる
 
 ##### Environments
 - [ ] ※ GitHub Enterprise プランでのみ利用できる機能
-- [ ] ※環境ごとに環境変数を設定したりできる
+- [ ] ※ 環境ごとに環境変数を設定したりできる
+- [ ] ※ 必要に応じて Environment secrets （秘匿情報）や Environment variables （環境変数）を設定する
 
 ##### Pages (GitHub Pages)
-- [ ] 設定することなし！
+- [ ] 設定した項目、なし
 
 ##### Custom properties
-- [ ] ※ GitHub Enterprise プランでのみ利用できる機能
-- [ ] 謎機能
+- [ ] 設定した項目、なし
 
 #### Security
-##### Code security
+##### Advanced Security
 - [ ] `Dependency graph` の `Enable` ボタンを押す（`Dependency graph` の有効化）
 - [ ] `Dependabot`
     - [ ] `Dependabot alerts` の `Enable` ボタンを押す（`Dependabot alerts` の通知機能の有効化）
     - [ ] `Dependabot alerts` の `Dependabot rules` の設定
     - [ ] `Dependabot security updates` の `Enable` ボタンを押す（`Dependabot security updates` の通知機能の有効化）
 
+##### Code security
+- [ ] 設定した項目、なし
+
 ##### Deploy keys
-- [ ] 設定することなし！
+- [ ] 設定した項目、なし
 
 ##### Secrets and variables > Actions
-- [ ] 設定することなし！
+- [ ] ※ 必要に応じて Environment secrets （秘匿情報）や Environment variables （環境変数）を設定する
 
 ##### Secrets and variables > Codespaces
-- [ ] 設定することなし！
+- [ ] 設定した項目、なし
 
 ##### Secrets and variables > Dependabot
 - [ ] `secrets`
@@ -86,8 +108,8 @@
             - [ ] 1つ目
                 - Name: `ACTIONS_STEP_DEBUG`
                 - Secret: `true`
-                - 用途: GitHub Actions 実行時、「詳細なログ」の出力機能の有効化
+                - 用途: GitHub Actions 実行時、「詳細なログ」の出力機能を有効化するため
             - [ ] 2つ目
                 - Name: `ACTIONS_RUNNER_DEBUG`
                 - Secret: `true`
-                - 用途: GitHub Actions 実行時、「詳細なログ」の出力機能の有効化
+                - 用途: GitHub Actions 実行時、「詳細なログ」の出力機能を有効化するため
